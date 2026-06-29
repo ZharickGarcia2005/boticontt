@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.idea/
+perfil_playwright/
+capturas_errores/
+salidas_actualizacion_masiva/
+
+*.log
+*.xlsx
+*.xls
+*.csv
+*.jsonl
+
+debug_*.png
+diagnostico_*

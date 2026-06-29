@@ -1,0 +1,85 @@
+archivo_excel: "usuarios_identificacion_no_encontrados.xlsx"
+hoja_excel: "Hoja1"
+columna_busqueda: "NOMBRE"
+etiqueta_busqueda_reporte: "Nombre"
+
+habilitar_automatizacion: true
+modo_prueba: false
+limite_prueba: 3
+reanudacion: true
+reiniciar_reporte: false
+archivo_reporte: "reporte_resultados_identificacion.xlsx"
+
+url_iconta: "https://sistema.iconta.ec/"
+url_busqueda_registros: "https://sistema.iconta.ec/persona/lista"
+perfil_navegador: "perfil_playwright"
+carpeta_capturas: "capturas_errores"
+
+detener_si_errores_seguidos: 3
+intentos_por_registro: 2
+mantener_navegador_abierto_al_final: true
+esperar_login_manual_segundos: 300
+
+automatizacion_personas:
+  marcar_cliente: true
+  marcar_proveedor: true
+  es_sujeto_retencion: true
+  aplica_ret_iva_bienes: false
+  aplica_ret_iva_servicios: false
+  aplica_ret_fuente: true
+  retencion_renta_prefijo: "314D"
+  registra_informacion_bancaria: false
+  dato_adicional:
+    habilitado: true
+    detalle: "DATOS ADICIONALES"
+    valor: "000"
+    activo: true
+
+navegador:
+  canal: "msedge"
+  ruta_ejecutable: ""
+  headless: false
+  chromium_sandbox: true
+  slow_mo_ms: 150
+  timeout_ms: 15000
+  esperar_despues_de_click_ms: 800
+
+selectores:
+  campo_busqueda:
+    - "input[placeholder='Buscar en tabla']:not([id$='__virtual'])"
+    - "input[placeholder='Buscar en tabla']"
+    - "input[placeholder*='Buscar en tabla' i]"
+    - ".input-group:has(input[placeholder*='Buscar' i]) input"
+    - ".dataTables_filter input"
+    - "div:has-text('Buscar') input[type='search']"
+    - "div:has-text('Buscar') input[type='text']"
+    - "label:has-text('Buscar') input"
+    - "input[placeholder*='Buscar' i]"
+    - "input[type='search']"
+    - "input[name*='buscar' i]"
+    - "input[id*='buscar' i]"
+    - "input[name*='search' i]"
+    - "input[id*='search' i]"
+
+  boton_buscar:
+    - ".input-group:has(input[placeholder='Buscar en tabla']:not([id$='__virtual'])) .input-group-text"
+    - ".input-group:has(input[placeholder*='Buscar en tabla' i]) button"
+    - "button:has(i.fa-search)"
+    - "button:has(.fa-search)"
+    - "button:has-text('Buscar')"
+    - "input[type='submit'][value*='Buscar' i]"
+    - "[role='button']:has-text('Buscar')"
+    - "button[aria-label*='Buscar' i]"
+
+  boton_guardar:
+    - "button:has-text('Guardar')"
+    - "button:has-text('Grabar')"
+    - "input[type='submit'][value*='Guardar' i]"
+    - "input[type='submit'][value*='Grabar' i]"
+    - "[role='button']:has-text('Guardar')"
+
+  mensaje_guardado:
+    - "text=/guardado|actualizado|grabado|exitoso|exito|correctamente/i"
+
+  mensaje_error_guardado:
+    - "text=/error|no se pudo|fallo|obligatorio|required|invalido/i"
